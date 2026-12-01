@@ -12,6 +12,7 @@ import {
 import { MAX_BYTES } from '@/app/lib/storage/file-validation';
 import { LOCALES, type Locale } from '@/app/lib/i18n/locales';
 import { Button } from '@/app/admin/components/ui/Button';
+import { StickyActionBar } from '@/app/admin/components/ui/StickyActionBar';
 import { safeAction } from '@/app/admin/components/ui/feedback';
 import { useActionFeedback, useUnsavedChanges } from '@/app/admin/components/ui/hooks';
 
@@ -142,7 +143,7 @@ export function ProfileForm({ initial }: { initial: ProfileFormInitial }) {
 				<LinksEditor initial={initial.links} error={errors.links} />
 			</section>
 
-			<div className="flex items-center gap-4">
+			<StickyActionBar>
 				<Button type="submit" variant="primary" loading={pending} loadingLabel={hasFiles ? 'Uploading and saving…' : 'Saving…'}>
 					Save
 				</Button>
@@ -150,7 +151,7 @@ export function ProfileForm({ initial }: { initial: ProfileFormInitial }) {
 				{Object.keys(errors).length > 0 && (
 					<span className="text-sm text-red-400">{errors.form ?? 'Fix the highlighted fields.'}</span>
 				)}
-			</div>
+			</StickyActionBar>
 		</form>
 	);
 }

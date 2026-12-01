@@ -9,6 +9,7 @@ import { Markdown } from '@/app/components/Markdown';
 import { postField, readingTime, type PostInput, type PostTranslation } from '@/app/lib/content/posts/post';
 import { LOCALES, type Locale } from '@/app/lib/i18n/locales';
 import { Button } from '@/app/admin/components/ui/Button';
+import { StickyActionBar } from '@/app/admin/components/ui/StickyActionBar';
 import { safeAction } from '@/app/admin/components/ui/feedback';
 import { useActionFeedback, useUnsavedChanges } from '@/app/admin/components/ui/hooks';
 
@@ -197,7 +198,7 @@ export function PostEditor({
 				</section>
 			))}
 
-			<div className="flex flex-wrap items-center gap-3">
+			<StickyActionBar>
 				<span className={`rounded px-2 py-1 text-xs ${isPublished ? 'bg-emerald-900 text-emerald-200' : 'bg-ui-surface-2 text-ui-text'}`}>
 					{isPublished ? 'Published' : 'Draft — not visible on the site'}
 				</span>
@@ -228,7 +229,7 @@ export function PostEditor({
 				</Button>
 				{dirty && !pending && <span className="text-sm text-ui-faint">Unsaved changes</span>}
 				{Object.keys(errors).length > 0 && <span className="text-sm text-red-400">Fix the highlighted fields.</span>}
-			</div>
+			</StickyActionBar>
 		</form>
 	);
 }
