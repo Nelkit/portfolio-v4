@@ -241,6 +241,15 @@ _Revisado el 2026-11-26 contra el código y `www.nelkit.dev`. El detalle por his
 
 - [x] Probar en un teléfono que las filas de contacto quedan con el mismo margen a ambos lados. — **Cerrado 2026-11-27:** probado por el propietario.
 
+### Links en Markdown y barra de guardado (2026-12-01)
+
+- [x] Los links dentro del Markdown (cuerpo de los posts, secciones de proyecto y vista previa del admin) se ven subrayados y en el color de acento; en el tema claro usan un acento más oscuro para que se lean bien (commit `04f988f`).
+- [x] En el admin, los botones de guardar de los formularios largos (post, proyecto, perfil, hero) quedan en una barra fija al fondo de la pantalla (commit `1829657`). Los editores de listas (áreas, carrera, educación, skills, tags) no la usan: tienen un formulario corto por fila.
+
+#### Pendientes
+
+- [ ] Revisar en el navegador los links (tema oscuro y claro) y la barra fija del admin en escritorio y en mobile.
+
 ### Educación y distinciones (2026-11-26)
 
 - [x] Cada entrada tiene una insignia (`award`, p. ej. "Summa Cum Laude") y una cita destacada (`note`, p. ej. la beca) por idioma; la columna "Status" pasa a "Honours" y la sección a "Education & Honours" (commit `232e3f5`, migración `0015`, ya aplicada).
