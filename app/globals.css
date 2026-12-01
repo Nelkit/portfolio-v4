@@ -2667,6 +2667,22 @@ body {
   font-style: italic;
 }
 
+/* Markdown links (blog post body, project sections, admin preview): accent +
+   underline so they don't read as plain text. */
+:is(.post-body, .proj-desc-body, .prose-admin) a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-thickness 0.15s;
+}
+[data-theme="light"] :is(.post-body, .proj-desc-body, .prose-admin) a {
+  color: color-mix(in oklab, var(--accent) 70%, #000);
+}
+:is(.post-body, .proj-desc-body, .prose-admin) a:hover {
+  text-decoration-thickness: 2px;
+}
+
 /* contact */
 .contact {
   display: grid;

@@ -5,6 +5,7 @@ import { saveHero, type SaveHeroState } from './actions';
 import { HEADLINE_MAX_LENGTH, headlineField } from '@/app/lib/content/hero/hero';
 import { LOCALES, type Locale } from '@/app/lib/i18n/locales';
 import { Button } from '@/app/admin/components/ui/Button';
+import { StickyActionBar } from '@/app/admin/components/ui/StickyActionBar';
 import { safeAction } from '@/app/admin/components/ui/feedback';
 import { useActionFeedback, useUnsavedChanges } from '@/app/admin/components/ui/hooks';
 
@@ -45,10 +46,10 @@ export function HeadlineForm({ initial }: { initial: Record<Locale, string> }) {
 				);
 			})}
 
-			<div className="flex items-center gap-4">
+			<StickyActionBar>
 				<Button type="submit" variant="primary" loading={pending} loadingLabel="Saving…">Save</Button>
 				{dirty && !pending && <span className="text-sm text-ui-faint">Unsaved changes</span>}
-			</div>
+			</StickyActionBar>
 		</form>
 	);
 }

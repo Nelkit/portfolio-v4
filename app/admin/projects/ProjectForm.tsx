@@ -8,6 +8,7 @@ import { LinksEditor } from '@/app/admin/components/LinksEditor';
 import { MarkdownEditor } from '@/app/admin/components/MarkdownEditor';
 import { TagsInput } from '@/app/admin/components/TagsInput';
 import { Button } from '@/app/admin/components/ui/Button';
+import { StickyActionBar } from '@/app/admin/components/ui/StickyActionBar';
 import { safeAction } from '@/app/admin/components/ui/feedback';
 import { useActionFeedback, useUnsavedChanges } from '@/app/admin/components/ui/hooks';
 import {
@@ -191,12 +192,12 @@ export function ProjectForm({
 				<LinksEditor initial={initial.links} error={errors.links} labelOptions={LINK_LABEL_OPTIONS} />
 			</section>
 
-			<div className="flex items-center gap-4">
+			<StickyActionBar>
 				<Button type="submit" variant="primary" loading={pending} loadingLabel={id ? 'Saving…' : 'Creating…'}>
 					{id ? 'Save' : 'Create project'}
 				</Button>
 				{dirty && !pending && <span className="text-sm text-ui-faint">Unsaved changes</span>}
-			</div>
+			</StickyActionBar>
 		</form>
 	);
 }
